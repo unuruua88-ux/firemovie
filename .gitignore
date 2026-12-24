@@ -21,3 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# large video files (GitHub 100MB limit)
+/public/movies/*.mp4
