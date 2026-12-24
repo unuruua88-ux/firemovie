@@ -1,7 +1,7 @@
 import React from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 function Login() {
   const [email, setEmail] = React.useState("");
@@ -19,7 +19,9 @@ function Login() {
     }
     };
     return (
-        <div className="login">
+        <div className="auth-page">
+        <div className="auth-card login">
+            <div className="logo">🎬 FireMovie</div>
             <h2>Нэвтрэх</h2>
             <form onSubmit={handleLogin}>
                 <input
@@ -38,6 +40,10 @@ function Login() {
                 />
                 <button type="submit">Нэвтрэх</button>
             </form>
+            <p className="switch">
+                Бүртгэлгүй юу? <Link to="/">Бүртгүүлэх</Link>
+            </p>
+        </div>
         </div>
     );
 }

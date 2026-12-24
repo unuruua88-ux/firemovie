@@ -1,7 +1,7 @@
 import React from "react";
 import { auth } from "../firebase";
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 
 function Register() {
@@ -21,7 +21,9 @@ function Register() {
     };
 
     return (
-        <div className="register">
+        <div className="auth-page">
+        <div className="auth-card register">
+            <div className="logo">🎬 FireMovie</div>
             <h2>Бүртгүүлэх</h2>
             <form onSubmit={handleRegister}>
                 <input
@@ -33,14 +35,18 @@ function Register() {
                 />
                 <input
                     type="password"
-                    placeholder="Нууц үг"
+                    placeholder="Нууц үг (6+ тэмдэгт)"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
                 />
                 <button type="submit">Бүртгүүлэх</button>
             </form>
-            </div>
+            <p className="switch">
+                Бүртгэлтэй юу? <Link to="/login">Нэвтрэх</Link>
+            </p>
+        </div>
+        </div>
     );
 }
 export default Register;
