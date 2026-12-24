@@ -2,9 +2,9 @@ import React from "react";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase";
 
-// Видео файл: firemovie/public/movies/movie.mp4
-// (Firebase Storage нь Blaze төлөвлөгөө шаарддаг тул видеог төсөл дотроо хадгалж байна)
-const VIDEO_PATH = "/movies/movie.mp4";
+// YouTube видео: https://youtu.be/5ZVBzsMIn2M
+// (Firebase Storage нь Blaze төлөвлөгөө шаарддаг тул видеог YouTube-ээс тоглуулж байна)
+const YOUTUBE_ID = "5ZVBzsMIn2M";
 
 function Movies() {
   const [user, loading] = useAuthState(auth);
@@ -12,7 +12,7 @@ function Movies() {
 
   React.useEffect(() => {
     if (!user) return;
-    setVideoUrl(VIDEO_PATH);
+    setVideoUrl(`https://www.youtube.com/embed/${YOUTUBE_ID}`);
   }, [user]);
 
   if (loading) return <p>Loading...</p>;
@@ -22,10 +22,15 @@ function Movies() {
     <div>
       <h1>Movies</h1>
       {videoUrl ? (
-        <video controls width="600">
-          <source src={videoUrl} type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+        <iframe
+          width="600"
+          height="338"
+          src={videoUrl}
+          title="Монгол үндэсний баяр 2026"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          style={{ border: 0 }}
+        ></iframe>
       ) : (
         <p>Loading video...</p>
       )}
