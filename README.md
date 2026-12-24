@@ -2,7 +2,7 @@
 
 React болон Firebase Authentication ашиглан хийсэн кино үзэх вэб апп. Хэрэглэгч бүртгүүлж, нэвтэрсний дараа кино (YouTube видео) үзнэ.
 
-**Live demo:** https://firemovie-hazel.vercel.app
+**Live demo:** https://firemovie-unur.vercel.app
 
 HelloAI хичээл **7.2 Firebase part 1**-ийн даалгавар ([эх материал](https://github.com/HelloAI-lesson/7.2-Firebase-part-1)).
 
