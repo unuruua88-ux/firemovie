@@ -24,3 +24,5 @@ yarn-error.log*
 
 # large video files (GitHub 100MB limit)
 /public/movies/*.mp4
+
+.vercel
