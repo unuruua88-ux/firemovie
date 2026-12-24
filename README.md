@@ -1,267 +1,112 @@
----
+# 🎬 FireMovie: React + Firebase кино апп
 
-## Movies.jsx-ийн return хэсгийн схем
+React болон Firebase Authentication ашиглан хийсэн кино үзэх вэб апп. Хэрэглэгч бүртгүүлж, нэвтэрсний дараа кино (YouTube видео) үзнэ.
 
-```mermaid
-flowchart TD
-    A[return] --> B[<div>]
-    B --> C[<h1>Movies</h1>]
-    B --> D{videoUrl байгаа эсэх}
-    D -- Байгаа --> E[<video controls width="600">]
-    E --> G[<source src={videoUrl} type="video/mp4" />]
-    E --> H[Your browser does not support the video tag.]
-    D -- Байхгүй --> F[<p>Loading video...</p>]
-```
+**Live demo:** https://firemovie-hazel.vercel.app
 
-Энд ternary operator (нөхцөл ? хэрвээ_үнэн_бол_хийх : хэрвээ_худлаа_бол_хийхгүй) ашигласан. Хэрвээ videoUrl байвал видео тоглуулагч харуулна, байхгүй бол "Loading video..." гэж гарна.
+HelloAI хичээл **7.2 Firebase part 1**-ийн даалгавар ([эх материал](https://github.com/HelloAI-lesson/7.2-Firebase-part-1)).
 
----
+## Боломжууд
 
-## useEffect болон ternary операторын схем
-
-```mermaid
-flowchart TD
-    A[useEffect Hook] --> B{Check if user exists}
-    B -- No --> C[return (do nothing)]
-    B -- Yes --> D[fetchVideo() async function]
-    D --> E[Create reference to file in storage: "movies/Screen Recording 2025-07-13 192952.mp4"]
-    E --> F[Try to get download URL from Firebase]
-    F -- Error --> G[console.error("Error fetching...")]
-    F -- Success --> H[setVideoUrl(url)]
-```
-
-Энэ схем нь useEffect доторх логик болон ternary операторын үйл явцыг харуулж байна.
-
-# FireMovie — React Firebase Кино Апп
-
-Энэ төсөл нь React болон Firebase ашиглан хийсэн энгийн кино үзэх вэб апп юм. Хэрэглэгч бүртгүүлэх, нэвтрэх, Firebase Storage-оос видео татаж үзэх боломжтой.
+- Имэйл, нууц үгээр бүртгүүлэх (Firebase Authentication)
+- Нэвтрэх, гарах
+- Бүртгүүлэх ба нэвтрэх хуудсуудын хооронд холбоос
+- Зөвхөн нэвтэрсэн хэрэглэгч кино үзнэ
+- Бараан загвар, утсан дээр ч зөв харагдана
 
 ## Ашигласан технологиуд
 
-- React
-- Firebase (Authentication, Firestore, Storage)
+- React 19 (Create React App)
+- Firebase Authentication
 - React Router
+- react-firebase-hooks (`useAuthState`)
+- Vercel (hosting)
 
-## Суулгах болон ажиллуулах
+## Бүтэц
 
-1. Репозиторийг клондоно:
-   ```
-   git clone ...
-   ```
-2. Хэрэгтэй сангуудыг суулгана:
-   ```
-   npm install
-   ```
-3. Серверийг ажиллуулна:
-   ```
-   npm start
-   ```
-4. Хөтчөөрөө [http://localhost:3000](http://localhost:3000) хаягаар орно.
-
-## Гол бүтэц
-
-- `src/pages/Register.jsx` — Хэрэглэгч бүртгүүлэх хуудас
-- `src/pages/Login.jsx` — Хэрэглэгч нэвтрэх хуудас
-- `src/pages/Movies.jsx` — Кино үзэх хуудас (Firebase Storage-оос видео татаж үзүүлнэ)
-- `src/firebase.js` — Firebase-ийн тохиргоо
-
-## Movies.jsx-ийн useEffect Hook-ийн тайлбар
-
-```mermaid
-flowchart TD
-    A[useEffect Hook] --> B{Хэрэглэгч байгаа эсэхийг шалгах}
-    B -- "Үгүй" --> C[return (юу ч хийхгүй)]
-    B -- "Тийм" --> D[fetchVideo() async function]
-    D --> E[Storage доторх 'movies/Screen Recording 2025-07-13 192952.mp4' файлын ref үүсгэнэ]
-    E --> F[Firebase Storage-оос татах линк авахыг оролдоно]
-    F -- "Амжилтгүй" --> G[console.error('Error fetching...')]
-    F -- "Амжилттай" --> H[setVideoUrl(url)]
+```
+src/
+├── firebase.js        # Firebase тохиргоо (auth, db, storage)
+├── App.js             # Хуудсуудын замчлал (routes)
+├── index.js           # BrowserRouter, CSS холбох
+├── index.css          # Загвар
+└── pages/
+    ├── Register.jsx   # "/": бүртгүүлэх
+    ├── Login.jsx      # "/login": нэвтрэх
+    └── Movies.jsx     # "/movies": кино үзэх
 ```
 
-## return хэсгийн тайлбар
+## Суулгах, ажиллуулах
 
-```mermaid
-flowchart TD
-    A[return] --> B[<div>]
-    B --> C[<h1>Movies</h1>]
-    B --> D{videoUrl байгаа эсэх}
-    D -- Байгаа --> E[<video controls width="600"> ... ]
-    D -- Байхгүй --> F[<p>Loading video...</p>]
+```bash
+git clone https://github.com/unuruua88-ux/firemovie.git
+cd firemovie
+npm install
+npm start
 ```
 
-## Тухайн хэсгийн кодын тайлбар
-
-```jsx
-{
-  videoUrl ? (
-    <video controls width="600">
-      <source src={videoUrl} type="video/mp4" />
-      Your browser does not support the video tag.
-    </video>
-  ) : (
-    <p>Loading video...</p>
-  );
-}
-```
-
-Энд ternary operator (нөхцөл ? хэрвээ*үнэн*бол*хийх : хэрвээ*худлаа*бол*хийхгүй) ашигласан. Хэрвээ videoUrl байвал видео тоглуулагч харуулна, байхгүй бол "Loading video..." гэж гарна.
-
-## useEffect Hook гэж юу вэ?
-
-`useEffect` нь React-ийн hook бөгөөд компонент render болох үед болон тодорхой хувьсагч өөрчлөгдөхөд код ажиллуулах боломж олгодог. Энэ төсөлд:
-
-- Хэрэглэгч нэвтэрсэн эсэхийг шалгана
-- Нэвтэрсэн бол Firebase Storage-оос видео татахыг оролдоно
-- Амжилттай бол татсан URL-ийг state-д хадгална
-- Алдаа гарвал консолд бичнэ
+Хөтөч дээр http://localhost:3000 хаягаар орно.
 
 ## Firebase тохиргоо
 
-### Firebase үүсгэх болон React апптай холбох алхамууд
+1. [Firebase Console](https://console.firebase.google.com/) дээр төсөл үүсгэнэ.
+2. **Project settings → Your apps → Web app (`</>`)** нэмээд config-ийг хуулна.
+3. `src/firebase.js` доторх `firebaseConfig`-ийг өөрийн config-оор солино.
+4. **Authentication → Sign-in method → Email/Password**-ийг идэвхжүүлнэ.
 
-1. **Firebase-д бүртгүүлэх, төсөл үүсгэх**
+### Яагаад Firebase Storage биш YouTube вэ?
 
-   - [https://console.firebase.google.com/](https://console.firebase.google.com/) руу орж Google account-аараа нэвтэрнэ.
-   - "Add project" дээр дарж шинэ төсөл үүсгэнэ. Төслийн нэрээ өгөөд "Continue".
-   - Google Analytics хэрэглэх эсэхээ сонгоод "Create project".
+Хичээлийн анхны кодонд видеог Firebase Storage-оос татдаг. Гэвч Firebase Storage одоо **Blaze (төлбөрт) төлөвлөгөө** шаарддаг болсон. Мөн Vercel-ийн үнэгүй төлөвлөгөө 100MB-аас том файл хүлээж авдаггүй. Тиймээс видеог YouTube-д (Unlisted) байршуулж, `<iframe>`-ээр embed хийсэн.
 
-2. **Вэб апп нэмэх**
+Өөр видео тавих бол `src/pages/Movies.jsx`-ийн `YOUTUBE_ID`-г солино. ID нь `youtu.be/` хойно байгаа хэсэг юм.
 
-   - Төслийнхөө гол хуудаснаас "</>" (Web) икон дээр дарж "Register app".
-   - App nickname өгөөд "Register app".
-   - "Firebase SDK snippet" хэсэгт гарч ирэх config объект (apiKey, authDomain гэх мэт)-ыг хуулж авна.
+## Movies.jsx хэрхэн ажилладаг вэ?
 
-3. **Firebase сангуудыг суулгах**
+### useEffect
 
-   - Терминал дээр дараах командыг ажиллуулна:
-     ```
-     npm install firebase
-     ```
+`useEffect` нь компонент render болох үед, эсвэл заасан хувьсагч өөрчлөгдөх бүрт код ажиллуулдаг React hook юм.
 
-4. **Firebase-ийг React аппдаа холбох**
+```jsx
+React.useEffect(() => {
+  if (!user) return;                // нэвтрээгүй бол юу ч хийхгүй
+  setVideoUrl(`https://www.youtube.com/embed/${YOUTUBE_ID}`);
+}, [user]);                         // user өөрчлөгдөх бүрт ажиллана
+```
 
-   - `src/firebase.js` файл үүсгээд дараах кодыг оруулна:
+```mermaid
+flowchart TD
+    A[useEffect] --> B{Хэрэглэгч нэвтэрсэн үү?}
+    B -- Үгүй --> C[return: юу ч хийхгүй]
+    B -- Тийм --> D[setVideoUrl: YouTube embed URL]
+```
 
-     ```js
-     import { initializeApp } from "firebase/app";
-     import { getFirestore } from "firebase/firestore";
-     import { getAuth } from "firebase/auth";
-     import { getStorage } from "firebase/storage";
+### Ternary оператор
 
-     const firebaseConfig = {
-       apiKey: "...",
-       authDomain: "...",
-       projectId: "...",
-       storageBucket: "...",
-       messagingSenderId: "...",
-       appId: "...",
-     };
+`нөхцөл ? үнэн_бол : худал_бол`: нөхцөл шалгах богино хэлбэр.
 
-     const app = initializeApp(firebaseConfig);
-     export const db = getFirestore(app);
-     export const auth = getAuth(app);
-     export const storage = getStorage(app);
-     ```
+```jsx
+{videoUrl ? (
+  <iframe src={videoUrl} ... />   // URL байвал видео харуулна
+) : (
+  <p>Loading video...</p>         // байхгүй бол "Loading..." гэж гарна
+)}
+```
 
-   - Энд "..." хэсгүүдийг Firebase консол дээрээс авсан өөрийн config утгаар солино.
+```mermaid
+flowchart TD
+    A[return] --> B{videoUrl байгаа юу?}
+    B -- Тийм --> C[YouTube iframe]
+    B -- Үгүй --> D[Loading video...]
+```
 
-5. **Authentication тохируулах**
+## Deploy (Vercel)
 
-   - Firebase Console > Authentication > Get started.
-   - "Email/Password" sign-in method-ийг "Enable" болгоно.
+```bash
+vercel --prod
+```
 
-6. **Firestore болон Storage идэвхжүүлэх**
-
-   - Firestore: Firebase Console > Firestore Database > Create database > Start in test mode (эсвэл security тохируулж болно).
-   - Storage: Firebase Console > Storage > Get started > Next > Done.
-
-7. **React аппдаа ашиглах**
-   - `auth`, `db`, `storage`-ийг import хийж хэрэглэнэ:
-     ```js
-     import { auth, db, storage } from "./firebase";
-     ```
-
-Эдгээр алхмуудыг дагаснаар та Firebase-ээ React апптай бүрэн холбож, authentication, firestore, storage-ийг ашиглах боломжтой болно.
-
-## Хэрэглэгчийн бүртгэл, нэвтрэлт
-
-- Register болон Login хуудсууд нь Firebase Authentication ашиглан хэрэглэгч бүртгэх, нэвтрэх боломжтой.
+`vercel.json` доторх rewrite тохиргооны ачаар `/login`, `/movies` хуудсыг refresh хийхэд 404 гарахгүй.
 
 ## Лиценз
 
 MIT
-
----
-
-## useEffect Hook-ийн дэлгэрэнгүй тайлбар
-
-**useEffect** нь React-ийн хамгийн чухал hook-уудын нэг бөгөөд компонент render болох, эсвэл тодорхой хувьсагч өөрчлөгдөх бүрт ямар нэгэн код автоматаар ажиллуулах боломж олгодог.
-
-Жишээ:
-
-```js
-import React, { useEffect, useState } from "react";
-
-function Example() {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    // Энэ хэсэгт бичсэн код бүр component render болох бүрт ажиллана
-    console.log("count-ийн утга:", count);
-  }, [count]); // count өөрчлөгдөх бүрт ажиллана
-
-  return <button onClick={() => setCount(count + 1)}>Нэмэх</button>;
-}
-```
-
-**Movies.jsx**-д хэрхэн ашигласан:
-
-- Хэрэглэгч нэвтэрсэн эсэхийг шалгана
-- Нэвтэрсэн бол Firebase Storage-оос видео татаж авна
-- Амжилттай бол татсан URL-ийг state-д хадгална
-- Алдаа гарвал консолд бичнэ
-
----
-
-## Тernary оператор (гурвалсан оператор) гэж юу вэ?
-
-Тernary оператор нь нөхцөл шалгах богино хэлбэр бөгөөд дараах бүтэцтэй:
-
-```
-нөхцөл ? хэрвээ_үнэн_бол_хийх : хэрвээ_худлаа_бол_хийхгүй;
-```
-
-Жишээ:
-
-```js
-const isLoggedIn = true;
-const message = isLoggedIn ? "Тавтай морилно уу!" : "Нэвтэрнэ үү.";
-console.log(message); // Тавтай морилно уу!
-```
-
-**Movies.jsx**-д хэрхэн ашигласан:
-
-```jsx
-{
-  videoUrl ? (
-    <video controls width="600">
-      <source src={videoUrl} type="video/mp4" />
-      Your browser does not support the video tag.
-    </video>
-  ) : (
-    <p>Loading video...</p>
-  );
-}
-```
-
-Энд videoUrl байгаа эсэхийг шалгаад, байвал видео тоглуулагч харуулна, байхгүй бол "Loading video..." гэж гаргана.
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
